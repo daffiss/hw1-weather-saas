@@ -1,0 +1,119 @@
+{
+  "info": {
+    "_postman_id": "83fef960-74be-4e72-b086-84b6ef53eefc",
+    "name": "HW1 Weather",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "52364429",
+    "_collection_link": "https://go.postman.co/collection/52364429-83fef960-74be-4e72-b086-84b6ef53eefc?source=collection_link"
+  },
+  "item": [
+    {
+      "name": "get_weather_1",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n  \"token\": \"weather_token\",\r\n  \"requester_name\": \"Daria Vereitinova\",\r\n  \"location\": \"Kyiv,Ukraine\",\r\n  \"date\": \"2026-02-18\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://3.95.235.23:8000//content/api/v1/integration/generate",
+          "protocol": "http",
+          "host": [
+            "3",
+            "95",
+            "235",
+            "23"
+          ],
+          "port": "8000",
+          "path": [
+            "",
+            "content",
+            "api",
+            "v1",
+            "integration",
+            "generate"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "get_weather_2",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n  \"token\": \"weather_token\",\r\n  \"requester_name\": \"Daria Vereitinova\",\r\n  \"location\": \"Vienna,Austria\",\r\n  \"date\": \"2026-02-10\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://3.95.235.23:8000//content/api/v1/integration/generate",
+          "protocol": "http",
+          "host": [
+            "3",
+            "95",
+            "235",
+            "23"
+          ],
+          "port": "8000",
+          "path": [
+            "",
+            "content",
+            "api",
+            "v1",
+            "integration",
+            "generate"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "get_weather_3",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n  \"token\": \"weather_token\",\r\n  \"requester_name\": \"Daria Vereitinova\",\r\n  \"location\": \"London, United Kingdom\",\r\n  \"date\": \"2025-08-28\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://3.95.235.23:8000//content/api/v1/integration/generate",
+          "protocol": "http",
+          "host": [
+            "3",
+            "95",
+            "235",
+            "23"
+          ],
+          "port": "8000",
+          "path": [
+            "",
+            "content",
+            "api",
+            "v1",
+            "integration",
+            "generate"
+          ]
+        }
+      },
+      "response": []
+    }
+  ]
+}
