@@ -6,6 +6,7 @@ from flask import Flask, jsonify, request
 
 API_TOKEN = ""
 RSA_KEY = ""
+LLM_API_KEY = ""
 
 app = Flask(__name__)
 
@@ -27,10 +28,6 @@ class InvalidUsage(Exception):
 
 
 def get_weather(location: str, date: str):
-    """
-    Visual Crossing Timeline API.
-    Returns dict with weather fields required by the HW PDF.
-    """
     if not RSA_KEY:
         raise InvalidUsage("weather API key is not set (RSA_KEY)", status_code=500)
 
@@ -64,6 +61,45 @@ def get_weather(location: str, date: str):
         "description": day.get("description")
     }
     return weather
+
+
+def get_ai_recommendation(weather_data: dict) -> str:
+    if not LLM_API_KEY:
+        return "LLM API key is not set"
+
+    prompt = (
+        f"The temperature outside is {weather_data.get('temp_c')}°C, "
+        f"wind speed is {weather_data.get('wind_kph')} kph, "
+        f"conditions: {weather_data.get('description')}. "
+        "Give a very short advice (1 sentence) on what to wear and whether an umbrella is needed today."
+    )
+
+    url = "https://openrouter.ai/api/v1/chat/completions"
+
+    headers = {
+        "Authorization": f"Bearer {LLM_API_KEY}",
+        "Content-Type": "application/json",
+        "HTTP-Referer": "https://github.com/daria-vereitinova/kma-weather",
+        "X-Title": "KMA Weather SaaS HW"
+    }
+
+    payload = {
+        "model": "arcee-ai/trinity-large-preview:free",
+        "messages": [{"role": "user", "content": prompt}],
+        "max_tokens": 60
+    }
+
+    try:
+        response = requests.post(url, headers=headers, json=payload)
+
+        if response.status_code != requests.codes.ok:
+            return f"Error {response.status_code}: {response.text}"
+
+        data = response.json()
+        recommendation = data["choices"][0]["message"]["content"].strip()
+        return recommendation
+    except Exception as e:
+        return f"AI generation error: {str(e)}"
 
 
 @app.errorhandler(InvalidUsage)
@@ -105,6 +141,7 @@ def weather_endpoint():
         raise InvalidUsage("date is required", status_code=400)
 
     weather = get_weather(location, date)
+    ai_recommendation = get_ai_recommendation(weather)
 
     timestamp_utc = dt.datetime.utcnow().strftime("%Y-%m-%dT%H:%M:%SZ")
 
@@ -114,6 +151,7 @@ def weather_endpoint():
         "location": location,
         "date": date,
         "weather": weather,
+        "ai_recommendation": ai_recommendation
     }
 
     return result
